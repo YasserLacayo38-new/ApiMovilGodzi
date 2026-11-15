@@ -45,6 +45,7 @@ builder.Services.AddScoped<ConnectionString>(sp =>
     .AddScoped<LineaRepository>()
     .AddScoped<InventarioRepository>()
     .AddScoped<AdminDeviceRepository>()
+    .AddScoped<ConstanteRepository>()
     .AddScoped<OperationUseCase>()
     .AddScoped<ListaPrecioUseCase>()
     .AddScoped<ModeloUseCase>()
@@ -56,7 +57,8 @@ builder.Services.AddScoped<ConnectionString>(sp =>
     .AddScoped<ProformaUseCase>()
     .AddScoped<LineaUseCase>()
     .AddScoped<InventarioUseCase>()
-    .AddScoped<AdminDeviceUseCase>();
+    .AddScoped<AdminDeviceUseCase>()
+    .AddScoped<ConstanteUseCase>();
 
 builder.WebHost.UseKestrelHttpsConfiguration();
 
@@ -202,6 +204,13 @@ adminDevicesApi.MapGet("/", async (AdminDeviceUseCase useCase) =>
     return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
 });
 
+var constantesApi = app.MapGroup("/constantes");
+constantesApi.MapGet("/", async (ConstanteUseCase useCase) =>
+{
+    var result = await useCase.GetAllActivosAsync();
+    return result.IsSuccess ? Results.Ok(result) : Results.BadRequest(result);
+});
+
 app.Run();
 
 public record ClientesRequest(string IdDevice);
@@ -226,6 +235,7 @@ public record NumProformaRequest(int NumeroProforma, string CodigoVendedor);
 [JsonSerializable(typeof(Result<IEnumerable<Linea>>))]
 [JsonSerializable(typeof(Result<IEnumerable<Inventario>>))]
 [JsonSerializable(typeof(Result<IEnumerable<AdminDevice>>))]
+[JsonSerializable(typeof(Result<IEnumerable<Constante>>))]
 internal partial class AppJsonSerializerContext : JsonSerializerContext
 {
     

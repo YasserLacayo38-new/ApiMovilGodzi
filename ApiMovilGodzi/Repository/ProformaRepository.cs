@@ -3,6 +3,7 @@ using ApiMovilGodzi.Models;
 using ApiMovilGodzi.Models.ModelsDto;
 using Dapper;
 using Microsoft.Data.SqlClient;
+using System.Data;
 using System.Security.Permissions;
 
 namespace ApiMovilGodzi.Repository;
@@ -26,11 +27,11 @@ public class ProformaRepository
             const string insertProforma = @"
                 INSERT INTO Proforma (idProforma, NumeroProforma, codigoCliente, codigoVendedor,
                                       codigoListaPrecio, tipoIva, tipo, fechaVenta, ventaBruta,
-                                      NumeroTransferencia, Observacion, descuento, ventaTot,
+                                      Observacion, descuento, ventaTot,
                                       sincronizada, valida)
                 VALUES (@IdProforma, @NumeroProforma, @CodigoCliente, @CodigoVendedor,
                         @CodigoListaPrecio, @TipoIva, @Tipo, @FechaVenta, @VentaBruta,
-                        @NumeroTransferencia, @Observacion, @Descuento, @VentaTot,
+                        @Observacion, @Descuento, @VentaTot,
                         @Sincronizada, @Valida)";
 
             foreach (var proforma in dto.Proformas)
@@ -67,6 +68,12 @@ public class ProformaRepository
 
             const string updateNumProforma = @"update VendedoresNumProforma set NumeroProforma = @NumeroProforma where codigoVendedor = @codigoVendedor";
             await connection.ExecuteAsync(updateNumProforma, new { NumeroProforma = MaxNumProforma, codigoVendedor = codigoVendedor }, transaction);
+
+            await connection.ExecuteAsync(
+                "spSendProformasToGodzi",
+                transaction: transaction,
+                commandType: CommandType.StoredProcedure
+            );
 
             transaction.Commit();
         }

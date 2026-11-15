@@ -11,7 +11,6 @@ public class Proforma
     public int Tipo { get; set; }
     public DateTime FechaVenta { get; set; }
     public decimal VentaBruta { get; set; }
-    public string? NumeroTransferencia { get; set; }
     public string? Observacion { get; set; }
     public decimal Descuento { get; set; }
     public decimal? VentaTot { get; set; }
