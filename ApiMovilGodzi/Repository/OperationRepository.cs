@@ -21,7 +21,7 @@ namespace ApiMovilGodzi.Repository
             ResultProcedure result;
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
-                 result = await connection.QueryFirstAsync<ResultProcedure>("spGetListaPrecioFromGodziDatabase",new {}, commandType: CommandType.StoredProcedure);
+                 result = await connection.QueryFirstAsync<ResultProcedure>("spGetListaPrecioFromDatabase",new {}, commandType: CommandType.StoredProcedure);
             }
             return result;
         }
@@ -31,7 +31,7 @@ namespace ApiMovilGodzi.Repository
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
                 return await connection.QueryFirstAsync<ResultProcedure>(
-                    "spGetLineasFromGodziDatabase",
+                    "spGetLineasFromDatabase",
                     new { },
                     commandType: CommandType.StoredProcedure);
             }
@@ -42,7 +42,7 @@ namespace ApiMovilGodzi.Repository
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
                 return await connection.QueryFirstAsync<ResultProcedure>(
-                    "spGetClientesFromGodziDatabase",
+                    "spGetClientesFromDatabase",
                     new { IdDevice = IdDevice },
                     commandType: CommandType.StoredProcedure);
             }
@@ -53,7 +53,7 @@ namespace ApiMovilGodzi.Repository
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
                 return await connection.QueryFirstAsync<ResultProcedure>(
-                    "spGetVendedoresFromGodziDatabase",
+                    "spGetVendedoresFromDatabase",
                     new { },
                     commandType: CommandType.StoredProcedure);
             }
@@ -64,7 +64,7 @@ namespace ApiMovilGodzi.Repository
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
                 return await connection.QueryFirstAsync<ResultProcedure>(
-                    "spGetModelosFromGodziDatabase",
+                    "spGetModelosFromDatabase",
                     new { },
                     commandType: CommandType.StoredProcedure);
             }
@@ -75,7 +75,7 @@ namespace ApiMovilGodzi.Repository
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
                 return await connection.QueryFirstAsync<ResultProcedure>(
-                    "spGetRemisionesFromGodziDatabase",
+                    "spGetRemisionesFromDatabase",
                     new {
                         FechaRemision = date,
                         IdDevice = IdDevice
@@ -89,7 +89,7 @@ namespace ApiMovilGodzi.Repository
             using (var connection = new SqlConnection(_connectionString.Connection))
             {
                 return await connection.QueryFirstAsync<ResultProcedure>(
-                    "spGetInventarioFromGodzi",
+                    "spGetInventarioFromDatabase",
                     new
                     {
                         Anio = date.Year.ToString("D4"),

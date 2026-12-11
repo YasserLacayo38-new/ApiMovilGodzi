@@ -70,7 +70,7 @@ public class ProformaRepository
             await connection.ExecuteAsync(updateNumProforma, new { NumeroProforma = MaxNumProforma, codigoVendedor = codigoVendedor }, transaction);
 
             await connection.ExecuteAsync(
-                "spSendProformasToGodzi",
+                "spSendProformasToDatabase",
                 transaction: transaction,
                 commandType: CommandType.StoredProcedure
             );
